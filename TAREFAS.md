@@ -7,6 +7,14 @@
 
 **Publicar no Cloudflare Pages com estabilidade.** Só entra na 1ª passada o que está marcado como **1ª PASSADA**. Nada de refatoração, redesign ou funcionalidade nova.
 
+### ⚠️ PRIORIDADE IMEDIATA: teste 100% local (sem push, sem repo remoto)
+
+- **Proibido agora:** `git push`, criar repositório remoto ou deploy. Commits locais continuam liberados.
+- O usuário está validando no navegador em **http://127.0.0.1:8788** (`wrangler pages dev dist`, que imita o Cloudflare Pages, incluindo `_headers`/CSP).
+- O servidor serve a pasta `dist/`, que é uma **cópia**. Depois de editar `index.html`, `app.js` ou `style.css`, rode `bash scripts/build.sh` para a mudança aparecer no navegador (o servidor recarrega sozinho).
+- Se algo for bloqueado pela CSP, aparece no console do navegador. Registre em "Pedidos entre frentes" e não remova a CSP.
+- Ordem: Codex (X0–X3) e Gemini (G1–G3) concluem → `bash scripts/build.sh` → usuário valida local → Claude revisa (C5) → só então push/deploy (C7).
+
 ### Publicação (Cloudflare Pages)
 
 - Site estático, sem framework. `scripts/build.sh` monta `dist/` só com `index.html`, `style.css`, `app.js`, `_headers` e `assets/`.
@@ -41,7 +49,8 @@
 | C4 | Checagem de caminhos, links e assets (todas as `assets/` existem) | 1ª PASSADA | FEITO (refazer após X1–X3) |
 | C5 | Revisar os commits de Gemini e Codex pelo diff e o estado final dos 3 arquivos | 1ª PASSADA | A FAZER (aguardando G1–G3 e X1–X3) |
 | C6 | Config do Cloudflare Pages: `_headers` (segurança + cache), `wrangler.toml`, `scripts/build.sh` → `dist/`. Build testado localmente | 1ª PASSADA | FEITO |
-| C7 | Repositório no GitHub + push (ou deploy via Wrangler) | 1ª PASSADA | BLOQUEADO (o usuário precisa criar o repo ou fazer `wrangler login`) |
+| C6b | Teste local: build OK, `wrangler pages dev dist` em http://127.0.0.1:8788, CSP/headers aplicados, todos os assets respondendo 200 | IMEDIATO | FEITO (aguardando validação do usuário no navegador) |
+| C7 | Repositório no GitHub + push (ou deploy via Wrangler) | 1ª PASSADA | BLOQUEADO (só depois da validação local e do aval do usuário) |
 | C8 | Validar a URL `*.pages.dev` no desktop e no celular, checar os headers e marcar a publicação como FEITO | 1ª PASSADA | A FAZER |
 | C9 | Domínio próprio no Pages, mantendo MX/SPF/DKIM do e-mail | DEPOIS | A FAZER |
 
