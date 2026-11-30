@@ -58,6 +58,7 @@
 
 | # | Tarefa | Passada | Status |
 |---|---|---|---|
+| G-1 | **URGENTE, pedido do usuário (depende do X-1):** (a) estilizar `.pf-arrow`: posição absoluta no **meio vertical** do cartão, `.pf-arrow-prev` na lateral esquerda e `.pf-arrow-next` na direita, acima do círculo (z-index), área de toque ≥ 44px, preto `#111` com seta clara (mesmo estilo do botão de expandir), hover discreto, `:focus-visible` visível. Não podem cobrir os textos laterais (`.pf-description` e `.pf-side`): ajuste a posição deles se for preciso. (b) **Diminuir os títulos dos projetos** (`.pf-title`, "WEST / SCOUT"), de modo que não encostem no círculo nem em outros textos de 360 a 1440 px. (c) Remover as regras órfãs de `.pf-navigation`, `.pf-tabs` e `.pf-step`. No mobile, setas menores (o swipe continua). Depois: `bash scripts/build.sh` | IMEDIATO | A FAZER |
 | G1 | Conferir 360, 390, 768, 1024 e 1440 px: **sem overflow horizontal**, hero e títulos do portfólio sem corte | 1ª PASSADA | A FAZER |
 | G2 | Corrigir só os bugs achados em G1, sem redesign | 1ª PASSADA | A FAZER |
 | G3 | `prefers-reduced-motion` funcionando e `:focus-visible` visível em links, botões, abas e galeria | 1ª PASSADA | A FAZER |
@@ -67,7 +68,7 @@
 
 | # | Tarefa | Passada | Status |
 |---|---|---|---|
-| X-1 | **URGENTE, pedido do usuário:** remover a barra preta abaixo do portfólio (`<div class="pf-navigation">` em `index.html`: frase "Diseño que se ve…", abas dos projetos e botões Anterior/Siguiente). Em `app.js`, retirar ou proteger as referências a `#pf-prev`, `#pf-next` e `[data-pf-select]`/`aria-pressed` para não gerar erro (hoje `querySelector('#pf-prev')` nulo quebraria o resto do script, inclusive a galeria). Manter as setas do teclado, o swipe, o `#pf-status` e a galeria. Depois: `node --check app.js` + `bash scripts/build.sh` | IMEDIATO | A FAZER |
+| X-1 | **URGENTE, pedido do usuário:** (a) remover de `index.html` a barra preta `<div class="pf-navigation">` inteira (frase "Diseño que se ve…", abas e botões de texto). (b) No lugar, dentro de `.portfolio-showcase` e logo após `.pf-viewport`, adicionar **duas setas** com **os mesmos ids** para o `app.js` continuar funcionando: `<button type="button" class="pf-arrow pf-arrow-prev" id="pf-prev" aria-label="Proyecto anterior">` e `<button type="button" class="pf-arrow pf-arrow-next" id="pf-next" aria-label="Proyecto siguiente">`, cada uma com um SVG de seta inline (`aria-hidden="true"`, `focusable="false"`, sem estilo inline, por causa da CSP). (c) Em `app.js`, conferir que nada quebra sem `[data-pf-select]` (o `forEach` em lista vazia é ok; não pode sobrar `querySelector` nulo). Manter teclado, swipe, `#pf-status` e galeria. Depois: `node --check app.js` + `bash scripts/build.sh` | IMEDIATO | A FAZER |
 | X0 | Caminhos relativos (`style.css`, `app.js`, `assets/...`), sem `/` inicial nem links quebrados; favicon e título OK; sem formulário ou script dependente de backend | 1ª PASSADA | A FAZER |
 | X1 | Meta Open Graph/Twitter (`og:title`, `og:description`, `og:type`, `og:image` = `assets/work/west-scout.webp`, `twitter:card`). Sem `og:url` até haver domínio | 1ª PASSADA | A FAZER |
 | X2 | Validar o HTML (tags fechadas, ids únicos, `alt`, `rel="noopener noreferrer"`) e corrigir só o que estiver errado | 1ª PASSADA | A FAZER |
@@ -82,10 +83,10 @@
 
 _(formato: `[de → para] descrição — status`)_
 
-- [Claude → Gemini] Depois de X-1, remover de `style.css` as regras órfãs de `.pf-navigation`, `.pf-tabs` e `.pf-step` e conferir se o espaçamento abaixo do portfólio ficou certo — A FAZER (depois de X-1)
+- [Claude → Gemini] Ver G-1 (setas, título menor e limpeza do CSS da barra antiga) — A FAZER (depois de X-1)
 
 ## Registro de decisões
 
 - 30/11/2026 — Prioridade do usuário: publicar com estabilidade.
-- 30/11/2026 — Usuário pediu remover a barra de navegação do portfólio (abas + Anterior/Siguiente). Isso substitui, no `AGENTS.md`, o item "preserve navegação por botões"; teclado e swipe continuam.
+- 30/11/2026 — Usuário pediu remover a barra de navegação do portfólio (abas + Anterior/Siguiente). No lugar: setas ← → nas laterais do cartão (mesmos ids `#pf-prev`/`#pf-next`) e títulos dos projetos menores. Teclado e swipe continuam.
 - 30/11/2026 — Originais (`web/` e a foto da dupla) ficam fora do Git e do deploy; servem para os itens DEPOIS.
