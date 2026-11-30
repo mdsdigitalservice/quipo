@@ -9,7 +9,7 @@
   Cache-Control: public, max-age=2592000
 
 /*.css
-  Cache-Control: public, max-age=86400, must-revalidate
+  Cache-Control: no-cache
 
 /*.js
-  Cache-Control: public, max-age=86400, must-revalidate
+  Cache-Control: no-cache
