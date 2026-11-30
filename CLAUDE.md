@@ -24,7 +24,7 @@ Liste só os nomes em `~/.claude/skills/` (e `.claude/skills/` se existir). Abra
 | Acabamento mobile e uso de tokens do projeto | `mobile-app-ui-craft` (seção 0) |
 | Meta tags, Open Graph, SEO | `seo` |
 | Animações / movimento | `review-animations` ou `animation-performance` |
-| Deploy na Vercel | `vercel:deploy` |
+| Deploy no Cloudflare Pages | nenhuma skill: `bash scripts/build.sh && npx wrangler pages deploy dist --project-name quipo` |
 
 Nenhuma outra skill sem motivo direto.
 
@@ -33,5 +33,5 @@ Nenhuma outra skill sem motivo direto.
 1. `node --check app.js`
 2. Todo `src`/`href` local existe (grep por `assets/` em `index.html` e `app.js`).
 3. `git status` limpo e commits das 3 frentes revisados.
-4. Publicar só `index.html`, `style.css`, `app.js`, `assets/` (ver `.vercelignore`).
+4. `bash scripts/build.sh` gera `dist/` só com os arquivos públicos (inclui `_headers`). Publicar `dist/`.
 5. Publicação externa só com aprovação do usuário.

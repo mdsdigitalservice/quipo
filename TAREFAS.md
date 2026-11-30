@@ -5,7 +5,16 @@
 
 ## Prioridade atual
 
-**Publicar o site com estabilidade.** Só entra na 1ª passada o que está marcado como **1ª PASSADA**. Nada de refatoração, redesign ou funcionalidade nova.
+**Publicar no Cloudflare Pages com estabilidade.** Só entra na 1ª passada o que está marcado como **1ª PASSADA**. Nada de refatoração, redesign ou funcionalidade nova.
+
+### Publicação (Cloudflare Pages)
+
+- Site estático, sem framework. `scripts/build.sh` monta `dist/` só com `index.html`, `style.css`, `app.js`, `_headers` e `assets/`.
+- Configuração do Pages via Git: build command `bash scripts/build.sh` · output `dist` · raiz `/`.
+- Via CLI: `bash scripts/build.sh && npx wrangler pages deploy dist --project-name quipo`.
+- `_headers` tem CSP restrita (`'self'`): **não** adicionar scripts, estilos inline, fontes ou imagens externas sem avisar o Claude em "Pedidos entre frentes".
+- Caminhos sempre relativos (`style.css`, `assets/...`), nunca começando com `/`.
+- E-mail: o Pages não hospeda e-mail. Se o domínio for para a Cloudflare, os registros MX/SPF/DKIM do provedor atual precisam ser mantidos.
 
 ## Regras de execução
 
@@ -27,11 +36,14 @@
 | # | Tarefa | Passada | Status |
 |---|---|---|---|
 | C1 | `git init` e commit da base | 1ª PASSADA | FEITO |
-| C2 | `CLAUDE.md`, `TAREFAS.md`, `.gitignore`, `.vercelignore` | 1ª PASSADA | FEITO |
+| C2 | `CLAUDE.md`, `TAREFAS.md`, `.gitignore` | 1ª PASSADA | FEITO |
 | C3 | Limpeza: removidos a pasta `QUIPO/` vazia, o logo duplicado da raiz e os ZIPs idênticos (`QUIPO-Projeto-Completo.zip`, `web/web.zip`). Mantidos `web/` (originais) e a foto da dupla | 1ª PASSADA | FEITO |
 | C4 | Checagem de caminhos, links e assets (todas as `assets/` existem) | 1ª PASSADA | FEITO (refazer após X1–X3) |
-| C5 | Revisar os commits de Gemini e Codex pelo diff | 1ª PASSADA | A FAZER |
-| C6 | Deploy (Vercel sugerido; destino e domínio a confirmar com o usuário) e validação da URL no desktop e no celular | 1ª PASSADA | BLOQUEADO (aguardando aprovação do destino) |
+| C5 | Revisar os commits de Gemini e Codex pelo diff e o estado final dos 3 arquivos | 1ª PASSADA | A FAZER (aguardando G1–G3 e X1–X3) |
+| C6 | Config do Cloudflare Pages: `_headers` (segurança + cache), `wrangler.toml`, `scripts/build.sh` → `dist/`. Build testado localmente | 1ª PASSADA | FEITO |
+| C7 | Repositório no GitHub + push (ou deploy via Wrangler) | 1ª PASSADA | BLOQUEADO (o usuário precisa criar o repo ou fazer `wrangler login`) |
+| C8 | Validar a URL `*.pages.dev` no desktop e no celular, checar os headers e marcar a publicação como FEITO | 1ª PASSADA | A FAZER |
+| C9 | Domínio próprio no Pages, mantendo MX/SPF/DKIM do e-mail | DEPOIS | A FAZER |
 
 ## Frente Gemini — `style.css`
 
@@ -46,6 +58,7 @@
 
 | # | Tarefa | Passada | Status |
 |---|---|---|---|
+| X0 | Caminhos relativos (`style.css`, `app.js`, `assets/...`), sem `/` inicial nem links quebrados; favicon e título OK; sem formulário ou script dependente de backend | 1ª PASSADA | A FAZER |
 | X1 | Meta Open Graph/Twitter (`og:title`, `og:description`, `og:type`, `og:image` = `assets/work/west-scout.webp`, `twitter:card`). Sem `og:url` até haver domínio | 1ª PASSADA | A FAZER |
 | X2 | Validar o HTML (tags fechadas, ids únicos, `alt`, `rel="noopener noreferrer"`) e corrigir só o que estiver errado | 1ª PASSADA | A FAZER |
 | X3 | `node --check app.js` + teste do menu mobile, do carrossel (botões, abas, teclado, swipe) e da galeria (Escape, clique fora, foco de volta) | 1ª PASSADA | A FAZER |
