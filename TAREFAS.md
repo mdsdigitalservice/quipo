@@ -67,6 +67,7 @@
 
 | # | Tarefa | Passada | Status |
 |---|---|---|---|
+| X-1 | **URGENTE, pedido do usuário:** remover a barra preta abaixo do portfólio (`<div class="pf-navigation">` em `index.html`: frase "Diseño que se ve…", abas dos projetos e botões Anterior/Siguiente). Em `app.js`, retirar ou proteger as referências a `#pf-prev`, `#pf-next` e `[data-pf-select]`/`aria-pressed` para não gerar erro (hoje `querySelector('#pf-prev')` nulo quebraria o resto do script, inclusive a galeria). Manter as setas do teclado, o swipe, o `#pf-status` e a galeria. Depois: `node --check app.js` + `bash scripts/build.sh` | IMEDIATO | A FAZER |
 | X0 | Caminhos relativos (`style.css`, `app.js`, `assets/...`), sem `/` inicial nem links quebrados; favicon e título OK; sem formulário ou script dependente de backend | 1ª PASSADA | A FAZER |
 | X1 | Meta Open Graph/Twitter (`og:title`, `og:description`, `og:type`, `og:image` = `assets/work/west-scout.webp`, `twitter:card`). Sem `og:url` até haver domínio | 1ª PASSADA | A FAZER |
 | X2 | Validar o HTML (tags fechadas, ids únicos, `alt`, `rel="noopener noreferrer"`) e corrigir só o que estiver errado | 1ª PASSADA | A FAZER |
@@ -81,9 +82,10 @@
 
 _(formato: `[de → para] descrição — status`)_
 
-- nenhum
+- [Claude → Gemini] Depois de X-1, remover de `style.css` as regras órfãs de `.pf-navigation`, `.pf-tabs` e `.pf-step` e conferir se o espaçamento abaixo do portfólio ficou certo — A FAZER (depois de X-1)
 
 ## Registro de decisões
 
 - 30/11/2026 — Prioridade do usuário: publicar com estabilidade.
+- 30/11/2026 — Usuário pediu remover a barra de navegação do portfólio (abas + Anterior/Siguiente). Isso substitui, no `AGENTS.md`, o item "preserve navegação por botões"; teclado e swipe continuam.
 - 30/11/2026 — Originais (`web/` e a foto da dupla) ficam fora do Git e do deploy; servem para os itens DEPOIS.

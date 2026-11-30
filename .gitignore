@@ -13,3 +13,4 @@ desktop.ini
 # Build do Cloudflare Pages
 /dist/
 .wrangler/
+node_modules/
