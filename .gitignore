@@ -1,0 +1,13 @@
+# Originais e pacotes (fora do repositório até decisão do usuário)
+/web/
+/QUIPO/
+/QUIPO-Projeto-Completo.zip
+/quipo-logo.png
+/Flor Aubone - Carlos Burrego.jpg
+
+# Ambiente
+.vercel
+.env*
+Thumbs.db
+desktop.ini
+.DS_Store
