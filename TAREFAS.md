@@ -1,52 +1,57 @@
 # TAREFAS — QUIPO
 
 > Leia este arquivo e o `AGENTS.md` no início de cada rodada. Atualize **apenas** o status da sua frente.
-> Status válidos: `A FAZER` · `EM ANDAMENTO` · `FEITO` · `BLOQUEADO (motivo)`
+> Status: `A FAZER` · `EM ANDAMENTO` · `FEITO` · `BLOQUEADO (motivo)`
 
 ## Prioridade atual
 
-**Publicar o site com estabilidade.** Nada de refatoração, redesign ou funcionalidade nova fora do escopo abaixo.
+**Publicar o site com estabilidade.** Só entra na 1ª passada o que está marcado como **1ª PASSADA**. Nada de refatoração, redesign ou funcionalidade nova.
 
 ## Regras de execução
 
 - **Arquivos por IA (não editar arquivos de outra frente):**
-  - **Claude:** coordenação, `TAREFAS.md`, `.gitignore`, `.vercelignore`, revisão, limpeza aprovada e publicação.
-  - **Gemini (Antigravity):** visual e estilos — somente `style.css`.
-  - **Codex:** conteúdo, estrutura e lógica — somente `index.html` e `app.js`.
-- Se precisar de mudança em arquivo de outra frente, **não edite**: escreva o pedido na seção "Pedidos entre frentes".
-- **Skills sob demanda:** consulte os nomes em `~/.claude/skills/` (e `.claude/skills/` se existir) e abra só a skill ligada à tarefa (ex.: `mobile-app-ui-craft` para layout/mobile).
-- **Economia de contexto:** sem varreduras amplas; abra apenas os arquivos/linhas da sua tarefa.
+  - **Claude:** coordenação, `TAREFAS.md`, `CLAUDE.md`, `.gitignore`, `.vercelignore`, revisão final, checagem de caminhos/links/assets e deploy.
+  - **Gemini (Antigravity):** visual e responsividade, somente `style.css`.
+  - **Codex:** conteúdo, estrutura e scripts, somente `index.html` e `app.js`.
+- Precisa de mudança em arquivo de outra frente? **Não edite.** Escreva em "Pedidos entre frentes".
+- **Skills sob demanda:** veja só os nomes em `~/.claude/skills/` e abra apenas a ligada à tarefa (ex.: `mobile-native` para responsividade, `seo` para meta tags).
+- **Economia de contexto:** sem varreduras amplas; abra só os arquivos e as linhas da tarefa.
 - **Respostas curtas:** o que foi feito, arquivos alterados, commit, próximo passo.
-- **Git:** commits pequenos e claros, prefixados com a frente. Ex.: `codex: adiciona meta Open Graph`.
-- Respeite as decisões aprovadas no `AGENTS.md` (círculo até a moldura, hover só `scale(1.09)`, carrossel sem autoplay etc.).
+- **Git:** um commit pequeno por tarefa, prefixado pela frente. Ex.: `codex: X1 meta Open Graph`.
+- Respeite as decisões aprovadas no `AGENTS.md` (círculo até a moldura, hover só `scale(1.09)`, carrossel sem autoplay, não inventar dados).
 
 ---
 
-## Frente Claude — coordenação e publicação
+## Frente Claude — coordenação, revisão e deploy
 
-| # | Tarefa | Status |
-|---|---|---|
-| C1 | `git init`, `.gitignore`, `.vercelignore` e commit da base atual | FEITO |
-| C2 | Criar `TAREFAS.md` com divisão e regras | FEITO |
-| C3 | Revisar commits de Gemini e Codex (diff + checagem de regressões) | A FAZER |
-| C4 | Limpeza de sobras (`QUIPO/` vazia, `quipo-logo.png` da raiz, `web/`, ZIP) — **somente após aprovação do usuário** | BLOQUEADO (aguardando aprovação) |
-| C5 | Publicar (destino a confirmar com o usuário: Vercel sugerido) e validar URL em desktop e mobile | A FAZER |
+| # | Tarefa | Passada | Status |
+|---|---|---|---|
+| C1 | `git init` e commit da base | 1ª PASSADA | FEITO |
+| C2 | `CLAUDE.md`, `TAREFAS.md`, `.gitignore`, `.vercelignore` | 1ª PASSADA | FEITO |
+| C3 | Limpeza: removidos a pasta `QUIPO/` vazia, o logo duplicado da raiz e os ZIPs idênticos (`QUIPO-Projeto-Completo.zip`, `web/web.zip`). Mantidos `web/` (originais) e a foto da dupla | 1ª PASSADA | FEITO |
+| C4 | Checagem de caminhos, links e assets (todas as `assets/` existem) | 1ª PASSADA | FEITO (refazer após X1–X3) |
+| C5 | Revisar os commits de Gemini e Codex pelo diff | 1ª PASSADA | A FAZER |
+| C6 | Deploy (Vercel sugerido; destino e domínio a confirmar com o usuário) e validação da URL no desktop e no celular | 1ª PASSADA | BLOQUEADO (aguardando aprovação do destino) |
 
 ## Frente Gemini — `style.css`
 
-| # | Tarefa | Status |
-|---|---|---|
-| G1 | Conferir larguras 360, 390, 768, 1024 e 1440 px: **sem overflow horizontal**, textos do hero e títulos do portfólio sem cortar | A FAZER |
-| G2 | Corrigir apenas bugs encontrados em G1 (sem redesign). Preservar regras do círculo/moldura e hover | A FAZER |
-| G3 | Conferir `prefers-reduced-motion` e estados de foco visíveis (`:focus-visible`) em links, botões, abas e galeria | A FAZER |
+| # | Tarefa | Passada | Status |
+|---|---|---|---|
+| G1 | Conferir 360, 390, 768, 1024 e 1440 px: **sem overflow horizontal**, hero e títulos do portfólio sem corte | 1ª PASSADA | A FAZER |
+| G2 | Corrigir só os bugs achados em G1, sem redesign | 1ª PASSADA | A FAZER |
+| G3 | `prefers-reduced-motion` funcionando e `:focus-visible` visível em links, botões, abas e galeria | 1ª PASSADA | A FAZER |
+| G4 | Refinos estéticos (espaçamentos, tipografia, fonte própria) | DEPOIS | A FAZER |
 
 ## Frente Codex — `index.html` e `app.js`
 
-| # | Tarefa | Status |
-|---|---|---|
-| X1 | Adicionar meta Open Graph/Twitter (`og:title`, `og:description`, `og:type`, `og:image` usando `assets/work/west-scout.webp`, `twitter:card`). Sem URL absoluta inventada: deixar `og:url` de fora até o domínio ser definido | A FAZER |
-| X2 | Validar HTML (tags fechadas, ids únicos, `alt` em todas as imagens, links externos com `rel="noopener noreferrer"`) e corrigir só o que estiver errado | A FAZER |
-| X3 | `node --check app.js` + teste manual: menu mobile, carrossel (botões, abas, teclado, swipe), galeria (abrir, navegar, Escape, clique fora, foco volta ao botão) | A FAZER |
+| # | Tarefa | Passada | Status |
+|---|---|---|---|
+| X1 | Meta Open Graph/Twitter (`og:title`, `og:description`, `og:type`, `og:image` = `assets/work/west-scout.webp`, `twitter:card`). Sem `og:url` até haver domínio | 1ª PASSADA | A FAZER |
+| X2 | Validar o HTML (tags fechadas, ids únicos, `alt`, `rel="noopener noreferrer"`) e corrigir só o que estiver errado | 1ª PASSADA | A FAZER |
+| X3 | `node --check app.js` + teste do menu mobile, do carrossel (botões, abas, teclado, swipe) e da galeria (Escape, clique fora, foco de volta) | 1ª PASSADA | A FAZER |
+| X4 | Novos projetos no portfólio a partir de `web/` (Escapadas, Enveloped etc.), com o array `webProjects` sincronizado | DEPOIS | A FAZER |
+| X5 | Foto da dupla na seção Estúdio (precisa de otimização em WebP + CSS do Gemini) | DEPOIS | A FAZER |
+| X6 | `og:url`, `canonical`, `sitemap.xml` e `robots.txt` quando o domínio estiver definido | DEPOIS | A FAZER |
 
 ---
 
@@ -58,5 +63,5 @@ _(formato: `[de → para] descrição — status`)_
 
 ## Registro de decisões
 
-- 30/11/2026 — Prioridade definida pelo usuário: publicar com estabilidade.
-- 30/11/2026 — Arquivos originais (`web/`, ZIP, logo duplicada, foto da dupla) ficam fora do Git e do deploy até decisão do usuário.
+- 30/11/2026 — Prioridade do usuário: publicar com estabilidade.
+- 30/11/2026 — Originais (`web/` e a foto da dupla) ficam fora do Git e do deploy; servem para os itens DEPOIS.

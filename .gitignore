@@ -1,9 +1,7 @@
-# Originais e pacotes (fora do repositório até decisão do usuário)
+# Originais fora do repositório (imagens-fonte do portfólio e foto da dupla)
 /web/
-/QUIPO/
-/QUIPO-Projeto-Completo.zip
-/quipo-logo.png
 /Flor Aubone - Carlos Burrego.jpg
+*.zip
 
 # Ambiente
 .vercel

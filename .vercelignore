@@ -1,8 +1,6 @@
 # Publicar só o site: index.html, style.css, app.js, assets/
 docs/
 web/
-QUIPO/
 *.zip
 *.md
-/quipo-logo.png
 /Flor Aubone - Carlos Burrego.jpg
