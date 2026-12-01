@@ -87,6 +87,8 @@ _(formato: `[de → para] descrição — status`)_
 
 ## Registro de decisões
 
+- 01/12/2026 — Nova seção Logotipos (intro + carrossel com 9 marcas da página original quipopublicidad.com/Logotipos…) logo abaixo do portfólio web. `app.js` generalizado para N carrosséis. Feito pelo Claude a pedido direto do usuário.
+
 - 30/11/2026 — Prioridade do usuário: publicar com estabilidade.
 - 30/11/2026 — Usuário pediu remover a barra de navegação do portfólio (abas + Anterior/Siguiente). No lugar: setas ← → nas laterais do cartão (mesmos ids `#pf-prev`/`#pf-next`) e títulos dos projetos menores. Teclado e swipe continuam.
 - 30/11/2026 — Originais (`web/` e a foto da dupla) ficam fora do Git e do deploy; servem para os itens DEPOIS.
