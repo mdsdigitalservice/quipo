@@ -91,3 +91,9 @@ footer :focus-visible{outline-color:#fff}
 
 /* GSAP: esconde só a 1ª dobra até o motion.js iniciar (early.js liga/desliga a classe) */
 .js-anim .site-header,.js-anim .hero-line,.js-anim .hero-bottom>*{opacity:0}
+
+footer{position:relative;padding-bottom:clamp(30px,3vw,44px)}
+.to-top{position:absolute;right:var(--page-pad);bottom:clamp(14px,1.6vw,22px);display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--yellow);color:#111;transition:transform .25s ease,background .25s ease}
+.to-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.to-top:hover{transform:translateY(-4px);background:#fff}
+@media(max-width:600px){.to-top{width:42px;height:42px}}
