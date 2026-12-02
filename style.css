@@ -51,3 +51,4 @@
 @media(max-width:1000px){.pf-long .pf-title{font-size:6.6vw}}
 @media(max-width:600px){.pf-long .pf-title{font-size:10vw}.pf-long .pf-title-top{top:66px}.pf-long .pf-title-bottom{bottom:88px}}
 .brand-intro{border-top:0}
+.pf-yellow{--project-bg:#fff23c;--orb-bg:#fffbc4}
