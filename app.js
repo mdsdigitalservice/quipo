@@ -21,12 +21,12 @@ document.querySelectorAll('[data-showcase]').forEach(root=>{
 const data=showcaseData[root.dataset.showcase];if(!data)return;
 const slides=[...root.querySelectorAll('.pf-slide')],viewport=root.querySelector('.pf-viewport'),status=root.querySelector('.pf-status');
 let active=0,touchOrigin=null,suppressOpenUntil=0;
-function select(index){active=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{slide.hidden=i!==active});if(status)status.textContent=`${data.noun} ${active+1} de ${slides.length}: ${data.items[active].name}`;}
+function select(index){active=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{slide.hidden=i!==active});root.dispatchEvent(new CustomEvent('showcase:change',{bubbles:true,detail:{slide:slides[active],index:active}}));if(status)status.textContent=`${data.noun} ${active+1} de ${slides.length}: ${data.items[active].name}`;}
 root.querySelector('.pf-arrow-prev')?.addEventListener('click',()=>select(active-1));root.querySelector('.pf-arrow-next')?.addEventListener('click',()=>select(active+1));
 viewport.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();select(active+1)}else if(e.key==='ArrowLeft'){e.preventDefault();select(active-1)}});
 viewport.addEventListener('touchstart',e=>{if(e.touches.length===1)touchOrigin={x:e.touches[0].clientX,y:e.touches[0].clientY};else touchOrigin=null},{passive:true});
 viewport.addEventListener('touchend',e=>{if(!touchOrigin)return;const t=e.changedTouches[0],dx=t.clientX-touchOrigin.x,dy=t.clientY-touchOrigin.y;touchOrigin=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){suppressOpenUntil=Date.now()+450;select(active+(dx<0?1:-1))}},{passive:true});
-root.querySelectorAll('[data-open-project]').forEach(button=>button.addEventListener('click',()=>{if(Date.now()<suppressOpenUntil)return;detail={data,project:Number(button.dataset.openProject),image:0,opener:button};renderDetail();portfolioDialog.showModal();document.body.classList.add('modal-open')}));
+root.querySelectorAll('[data-open-project]').forEach(button=>button.addEventListener('click',()=>{if(Date.now()<suppressOpenUntil)return;detail={data,project:Number(button.dataset.openProject),image:0,opener:button};renderDetail();portfolioDialog.showModal();document.body.classList.add('modal-open');document.dispatchEvent(new Event('gallery:open'))}));
 });
 
 // Serviços: ao abrir um item, os outros fecham

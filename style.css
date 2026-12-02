@@ -88,3 +88,6 @@ footer :focus-visible{outline-color:#fff}
 .about-bio .studio-body{grid-template-columns:1fr;gap:22px;margin-top:0;max-width:760px}
 .about-bio .studio-body p{font-size:clamp(17px,1.5vw,21px);line-height:1.55}
 @media(max-width:600px){.about-photo img{object-position:56% 30%}}
+
+/* GSAP: esconde só a 1ª dobra até o motion.js iniciar (early.js liga/desliga a classe) */
+.js-anim .site-header,.js-anim .hero-line,.js-anim .hero-bottom>*{opacity:0}
