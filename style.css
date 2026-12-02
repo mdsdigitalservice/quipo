@@ -138,3 +138,4 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media(max-width:900px){.about{grid-template-columns:1fr}.about .about-photo{position:relative;height:75vh;height:75svh}.about-text{padding:56px var(--page-pad) 72px}}
 
 @media(min-width:901px){#social-title{font-size:clamp(34px,4.4vw,72px)}}
+@media(min-width:901px){#web-title{font-size:clamp(34px,4.4vw,72px)}}
