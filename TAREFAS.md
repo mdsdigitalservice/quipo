@@ -87,6 +87,8 @@ _(formato: `[de → para] descrição — status`)_
 
 ## Registro de decisões
 
+- 02/12/2026 — Introdução "Diseño web / UX UI" (`#diseno-web`) antes do carrossel do portfólio web, no mesmo padrão das demais seções.
+
 - 02/12/2026 — Nova seção Diseño textil (intro + carrossel de 11 designs, 13 imagens em `assets/textile/`) depois de Diseño gráfico. Ordem: hero → serviços → portfólio web → logotipos → diseño gráfico → diseño textil → estúdio → contato.
 
 - 02/12/2026 — Nova seção Diseño gráfico (intro + carrossel de 14 peças, imagens da página original em `assets/graphic/`) depois de Logotipos. Ordem da home: hero → serviços → portfólio web → logotipos → diseño gráfico → estúdio → contato.
