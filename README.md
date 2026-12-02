@@ -35,4 +35,4 @@ Prévia do projeto (acesso restrito ao proprietário): https://quipo-estudio-cre
 
 Hero, portfólio web, estúdio, serviços e contato. Carrossel com quatro projetos e galeria ampliada; botões, teclado e gesto de deslizar. Círculo do portfólio atravessa o limite colorido até a moldura preta. Hover aplica apenas zoom, sem girar a imagem.
 
-Sem painel administrativo, banco de dados, formulário de envio ou rastreamento implementado.
+Sem painel administrativo, banco de dados ou rastreamento. O formulário do rodapé não tem servidor: ao enviar, abre o programa de correio do visitante (`mailto:`) com o texto preenchido.

@@ -2,7 +2,7 @@
 # Monta dist/ só com os arquivos públicos do site (sem docs, .md, originais).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-rm -rf dist && mkdir dist
+mkdir -p dist && find dist -mindepth 1 -delete   # não remove a pasta (o wrangler dev pode estar usando)
 cp index.html style.css app.js _headers dist/
 cp -r assets dist/
 [ -f _redirects ] && cp _redirects dist/ || true

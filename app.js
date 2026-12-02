@@ -31,3 +31,7 @@ root.querySelectorAll('[data-open-project]').forEach(button=>button.addEventList
 // Serviços: ao abrir um item, os outros fecham
 const serviceItems=[...document.querySelectorAll('.services-list details')];
 serviceItems.forEach(item=>item.addEventListener('toggle',()=>{if(item.open)serviceItems.forEach(other=>{if(other!==item)other.open=false})}));
+
+// Contacto: abre el programa de correo con el mensaje (sin servidor)
+const contactForm=document.querySelector('#contact-form'),contactStatus=document.querySelector('#cf-status');
+contactForm.addEventListener('submit',e=>{e.preventDefault();if(!contactForm.checkValidity()){contactForm.reportValidity();contactStatus.textContent='Completa los campos obligatorios (*).';return}const f=new FormData(contactForm),nombre=String(f.get('nombre')).trim(),email=String(f.get('email')).trim(),mensaje=String(f.get('mensaje')).trim();location.href=`mailto:hola@quipopublicidad.com?subject=${encodeURIComponent('Contacto web - '+nombre)}&body=${encodeURIComponent(mensaje+'\n\n'+nombre+' <'+email+'>')}`;contactStatus.textContent='Se abrirá tu programa de correo para enviar el mensaje.'});

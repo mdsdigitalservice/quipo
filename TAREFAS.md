@@ -87,6 +87,9 @@ _(formato: `[de → para] descrição — status`)_
 
 ## Registro de decisões
 
+- 02/12/2026 — Rodapé preto com formulário (Nombre*, Email*, Mensaje*). Sem servidor: usa `mailto:` para hola@quipopublicidad.com. Envio real (Pages Function + serviço de e-mail) fica como item DEPOIS, depende de decisão do usuário.
+- 02/12/2026 — Serviços com fundo amarelo, menor e acordeão exclusivo.
+
 - 02/12/2026 — Introdução "Diseño web / UX UI" (`#diseno-web`) antes do carrossel do portfólio web, no mesmo padrão das demais seções.
 
 - 02/12/2026 — Nova seção Diseño textil (intro + carrossel de 11 designs, 13 imagens em `assets/textile/`) depois de Diseño gráfico. Ordem: hero → serviços → portfólio web → logotipos → diseño gráfico → diseño textil → estúdio → contato.
