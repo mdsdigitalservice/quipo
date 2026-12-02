@@ -13,7 +13,7 @@ for f in style.css app.js assets/early.js assets/motion.js; do
   grep -q "\"$f?v=$V\"" dist/index.html || { echo "ERRO: cache-busting falhou em $f"; exit 1; }
 done
 # URLs absolutas (WhatsApp/Facebook exigem). Para o domínio final: SITE_URL=https://seudominio.com bash scripts/build.sh
-SITE_URL="${SITE_URL:-https://quipo-cwh.pages.dev}"
+SITE_URL="${SITE_URL:-https://quipopublicidad.pages.dev}"
 sed -i "s|__SITE_URL__|${SITE_URL%/}|g; s|__V__|$V|g" dist/index.html
 grep -q "__SITE_URL__\|__V__" dist/index.html && { echo "ERRO: placeholders sem substituir"; exit 1; }
 echo "dist/ pronto:"; find dist -type f | sort

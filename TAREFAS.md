@@ -87,6 +87,8 @@ _(formato: `[de → para] descrição — status`)_
 
 ## Registro de decisões
 
+- 02/12/2026 — **Endereço oficial de revisão: https://quipopublicidad.pages.dev** (projeto Cloudflare `quipopublicidad`). `quipo.pages.dev` já pertence a terceiros. Projeto antigo `quipo` (quipo-cwh.pages.dev) segue no ar até confirmar se o link já foi enviado ao cliente; depois remover. Deploy: `bash scripts/build.sh && npx wrangler@3.114.0 pages deploy dist --project-name quipopublicidad --branch main`. Para domínio final: `SITE_URL=https://dominio bash scripts/build.sh`.
+
 - 02/12/2026 — **Publicado** no Cloudflare Pages: https://quipo-cwh.pages.dev (projeto `quipo`, branch `main`). Atualizar: `bash scripts/build.sh && npx wrangler@3.114.0 pages deploy dist --project-name quipo --branch main`. Domínio próprio ainda não ligado (C9: aguarda confirmação do domínio e do e-mail).
 
 - 02/12/2026 — Menu mobile estilo app: barra inferior fixa (Inicio, Servicios, Proyectos, Nosotros, Contacto), hambúrguer removido. Testado com toque em viewport 390px.

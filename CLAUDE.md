@@ -24,7 +24,7 @@ Liste só os nomes em `~/.claude/skills/` (e `.claude/skills/` se existir). Abra
 | Acabamento mobile e uso de tokens do projeto | `mobile-app-ui-craft` (seção 0) |
 | Meta tags, Open Graph, SEO | `seo` |
 | Animações / movimento | `review-animations` ou `animation-performance` |
-| Deploy no Cloudflare Pages | nenhuma skill: `bash scripts/build.sh && npx wrangler pages deploy dist --project-name quipo` |
+| Deploy no Cloudflare Pages | nenhuma skill: `bash scripts/build.sh && npx wrangler@3.114.0 pages deploy dist --project-name quipopublicidad --branch main` |
 
 Nenhuma outra skill sem motivo direto.
 
