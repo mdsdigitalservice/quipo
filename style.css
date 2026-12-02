@@ -97,3 +97,12 @@ footer{position:relative;padding-bottom:clamp(30px,3vw,44px)}
 .to-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .to-top:hover{transform:translateY(-4px);background:#fff}
 @media(max-width:600px){.to-top{width:42px;height:42px}}
+
+/* Header fixo e translúcido */
+html{scroll-padding-top:76px}
+.portfolio-showcase{scroll-margin-top:-76px}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;transition:background-color .3s ease,box-shadow .3s ease,min-height .3s ease,padding .3s ease}
+.site-header.is-scrolled,.site-header.menu-open{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 rgba(17,17,17,.08)}
+.site-header.is-scrolled{min-height:72px;padding-top:12px;padding-bottom:12px}
+.hero{min-height:100vh;min-height:100svh;padding-top:104px}
+@media(max-width:600px){.site-header.is-scrolled{min-height:60px;padding-top:8px;padding-bottom:8px}.hero{min-height:100vh;min-height:100svh;padding-top:82px}}
