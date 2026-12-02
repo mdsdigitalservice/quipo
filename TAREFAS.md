@@ -87,6 +87,8 @@ _(formato: `[de → para] descrição — status`)_
 
 ## Registro de decisões
 
+- 02/12/2026 — Seção Quiénes somos (`#quienes-somos`): texto de apresentação, foto de Flor e Carlos em 100vh (`assets/about/flor-y-carlos.webp`) e a história do casal. Ordem final: … diseño textil → estúdio → quiénes somos → contato.
+
 - 02/12/2026 — Rodapé preto com formulário (Nombre*, Email*, Mensaje*). Sem servidor: usa `mailto:` para hola@quipopublicidad.com. Envio real (Pages Function + serviço de e-mail) fica como item DEPOIS, depende de decisão do usuário.
 - 02/12/2026 — Serviços com fundo amarelo, menor e acordeão exclusivo.
 
