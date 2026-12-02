@@ -126,3 +126,13 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .to-top{bottom:calc(98px + env(safe-area-inset-bottom))}
 }
 @media(max-width:600px){.hero{padding-bottom:calc(92px + env(safe-area-inset-bottom))}.app-nav{border:1px solid rgba(255,255,255,.1)}}
+
+/* Quiénes somos: foto à esquerda (100vh, fixa) e textos à direita */
+.about{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.about .about-photo{position:sticky;top:0;min-height:420px}
+.about-text{padding:clamp(96px,10vw,140px) var(--page-pad) clamp(64px,7vw,110px) clamp(28px,4.5vw,72px)}
+.about-text h2{margin-top:28px;font-size:clamp(32px,3.7vw,58px);font-weight:400;line-height:1.04;letter-spacing:-.065em}
+.about-text .studio-body{display:grid;grid-template-columns:1fr;gap:18px;margin-top:30px;max-width:560px}
+.about-text .studio-body+.studio-body{margin-top:44px;padding-top:44px;border-top:1px solid var(--line)}
+.about-text .studio-body p{font-size:clamp(16px,1.25vw,19px);line-height:1.6}
+@media(max-width:900px){.about{grid-template-columns:1fr}.about .about-photo{position:relative;height:75vh;height:75svh}.about-text{padding:56px var(--page-pad) 72px}}

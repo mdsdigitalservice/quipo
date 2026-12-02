@@ -40,7 +40,7 @@
     }
 
     /* ---------- SECCIONES DE TEXTO (intro, estudio, quiénes somos) ---------- */
-    q('.studio-section').forEach(sec => {
+    q('.studio-section, .about-text').forEach(sec => {
       const label = sec.querySelector('.section-label'), h2 = sec.querySelector('h2'), soft = h2 && h2.querySelector('.soft');
       const paras = q('.studio-body p, .studio-signature', sec), shape = q('.studio-shape', sec);
       const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 72%', once: true } });
@@ -104,9 +104,9 @@
     const ap = document.querySelector('.about-photo');
     if (ap) {
       gsap.fromTo(ap.querySelector('img'), { scale: 1.22, yPercent: -6 }, { scale: 1.06, yPercent: 6, ease: 'none',
-        scrollTrigger: { trigger: ap, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+        scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: .6 } });
       gsap.from(q('figcaption span', ap), { y: 70, opacity: 0, duration: 1, stagger: .15, clearProps: 'transform',
-        scrollTrigger: { trigger: ap, start: 'top 45%', once: true } });
+        scrollTrigger: { trigger: '.about', start: 'top 45%', once: true } });
     }
 
     /* ---------- CONTACTO Y RODAPÉ ---------- */
