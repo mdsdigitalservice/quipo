@@ -87,6 +87,8 @@ _(formato: `[de → para] descrição — status`)_
 
 ## Registro de decisões
 
+- 02/12/2026 — Nova seção Diseño gráfico (intro + carrossel de 14 peças, imagens da página original em `assets/graphic/`) depois de Logotipos. Ordem da home: hero → serviços → portfólio web → logotipos → diseño gráfico → estúdio → contato.
+
 - 01/12/2026 — Nova seção Logotipos (intro + carrossel com 9 marcas da página original quipopublicidad.com/Logotipos…) logo abaixo do portfólio web. `app.js` generalizado para N carrosséis. Feito pelo Claude a pedido direto do usuário.
 
 - 30/11/2026 — Prioridade do usuário: publicar com estabilidade.
