@@ -30,6 +30,7 @@
       .fromTo('.hero-shape', { scale: 0, rotation: -90, opacity: 0, transformOrigin: '50% 50%' },
         { scale: 1, rotation: 0, opacity: 1, duration: .9, ease: 'back.out(1.8)', stagger: .16 }, .5)
       .fromTo('.hero-bottom > *', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .8, stagger: .12, clearProps: 'transform' }, .95)
+      .fromTo('.app-nav', { yPercent: 130, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, ease: 'back.out(1.4)', clearProps: 'transform,opacity' }, 1.2)
       .add(() => floatLoop(q('.hero-shape'), '.hero', 6));
     show();
 

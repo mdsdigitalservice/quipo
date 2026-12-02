@@ -36,3 +36,7 @@ Esta cópia é independente e editável. Alterações locais não são publicada
 - Só `transform`, `opacity` e `clip-path`. Não adicionar `transform` por CSS nos elementos que o GSAP anima (o GSAP sobrescreve o `transform` inline). Já têm transform por CSS e **não** são animados em transform: `.pf-orb`, `.pf-open`, `.pf-arrow`, `.contact-shape`, `.ff-actions button`.
 - Carrossel: `app.js` dispara o evento `showcase:change` ao trocar de slide e `gallery:open` ao abrir a galeria; o `motion.js` escuta os dois. Não remover esses eventos.
 - Seção nova com carrossel: basta o HTML padrão (`data-showcase`, `.pf-slide`, `.pf-orb`, `.pf-title-top/bottom`). Seção de texto: classe `studio-section`. O `motion.js` pega por seletor.
+
+## Navegação
+
+- Desktop: links no header. Celular (≤600px): barra inferior estilo app (`.app-nav`, 5 abas com ícone, aba ativa por IntersectionObserver em `app.js`; some quando um campo do formulário recebe foco). O menu hambúrguer foi removido. Ao criar seção nova, mapear no array `map` do `app.js` para a aba certa.

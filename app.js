@@ -1,4 +1,4 @@
-const siteHeader=document.querySelector('.site-header'),menuButton=document.querySelector('.menu-toggle'),mobileNav=document.querySelector('#mobile-nav');function closeMenu(){siteHeader.classList.remove('menu-open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Abrir menú');mobileNav.hidden=true}menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));siteHeader.classList.toggle('menu-open',open);menuButton.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');mobileNav.hidden=!open});mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});window.matchMedia('(min-width:601px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
+const siteHeader=document.querySelector('.site-header');
 document.querySelector('#year').textContent=new Date().getFullYear();
 
 const webProjects=[{"name": "West Scout", "top": "WEST", "bottom": "SCOUT", "tone": "lime", "description": "Diseño de tienda online para una marca de moda y deporte.", "tags": "E-COMMERCE · DISEÑO WEB", "images": ["west-scout", "west-scout-detail", "west-scout-shop"], "alt": "Diseño web de West Scout, colección de ropa y deportes de invierno"}, {"name": "Escuela de Peluquería", "top": "ESCUELA DE", "bottom": "PELUQUERÍA", "tone": "pink", "description": "Diseño web y adaptación móvil para una escuela de peluquería.", "tags": "FORMACIÓN · WEB RESPONSIVE", "images": ["peluqueria", "peluqueria-detail", "peluqueria-mobile"], "alt": "Diseño web de Escuela de Peluquería con ilustración y detalles rosas"}, {"name": "Adamatik", "top": "ADAMATIK", "bottom": "DIGITAL", "tone": "teal", "description": "Diseño de una web para mostrar proyectos de comunicación y digital signage.", "tags": "COMUNICACIÓN · DISEÑO WEB", "images": ["adamatik", "adamatik-detail"], "alt": "Diseño del sitio Adamatik con selección de proyectos de comunicación"}, {"name": "Aubone", "top": "AUBONE", "bottom": "ESTÉTICA", "tone": "blue", "description": "Diseño web presentado en escritorio, tablet y móvil.", "tags": "DISEÑO WEB · RESPONSIVE", "images": ["aubone", "aubone-detail"], "alt": "Presentación de la web Aubone en ordenador, tablet y teléfono"}];
@@ -40,3 +40,16 @@ contactForm.addEventListener('submit',e=>{e.preventDefault();if(!contactForm.che
 // Header fixo: fica transparente no topo e translúcido (com desfoque) ao rolar
 const syncHeader=()=>siteHeader.classList.toggle('is-scrolled',scrollY>24);
 syncHeader();addEventListener('scroll',syncHeader,{passive:true});
+
+// Menú móvil estilo app (barra inferior): pestaña activa según la sección en pantalla
+const appNav=document.querySelector('.app-nav');
+if(appNav){
+const tabLinks=[...appNav.querySelectorAll('a')];
+const setTab=t=>tabLinks.forEach(a=>{const on=a.dataset.tab===t;a.classList.toggle('is-active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+const map=[['.hero','inicio'],['#servicios','servicios'],['#diseno-web','proyectos'],['.portfolio-showcase','proyectos'],['#logotipos','proyectos'],['#diseno-grafico','proyectos'],['#redes-sociales','proyectos'],['#diseno-textil','proyectos'],['#estudio','nosotros'],['#quienes-somos','nosotros'],['.about-photo','nosotros'],['.about-bio','nosotros'],['.contact-section','contacto'],['footer','contacto']];
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)setTab(e.target.dataset.tab)}),{rootMargin:'-45% 0px -54% 0px'});
+map.forEach(([sel,tab])=>document.querySelectorAll(sel).forEach(el=>{el.dataset.tab=tab;io.observe(el)}));
+setTab('inicio');
+document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))appNav.classList.add('is-hidden')});
+document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea'))appNav.classList.remove('is-hidden')});
+}

@@ -87,6 +87,8 @@ _(formato: `[de → para] descrição — status`)_
 
 ## Registro de decisões
 
+- 02/12/2026 — Menu mobile estilo app: barra inferior fixa (Inicio, Servicios, Proyectos, Nosotros, Contacto), hambúrguer removido. Testado com toque em viewport 390px.
+
 - 02/12/2026 — Header fixo: transparente no topo, translúcido com blur após 24px de rolagem (`.is-scrolled`), compacto (72px). Hero agora ocupa 100svh por baixo do header. Âncoras usam `scroll-padding-top:76px`.
 
 - 02/12/2026 — Animações GSAP em todo o site (`assets/motion.js`): entrada do hero, revelações por rolagem, carrosséis (círculo abre, títulos entram e derivam), parallax da foto, movimento contínuo leve das formas. Testado com puppeteer: sem erros de console, sem overflow, reduced-motion OK. Detalhes e regras no `AGENTS.md` (seção Movimento).

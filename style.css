@@ -106,3 +106,23 @@ html{scroll-padding-top:76px}
 .site-header.is-scrolled{min-height:72px;padding-top:12px;padding-bottom:12px}
 .hero{min-height:100vh;min-height:100svh;padding-top:104px}
 @media(max-width:600px){.site-header.is-scrolled{min-height:60px;padding-top:8px;padding-bottom:8px}.hero{min-height:100vh;min-height:100svh;padding-top:82px}}
+
+/* Menú móvil estilo app */
+.js-anim .app-nav{opacity:0}
+.app-nav{display:none}
+@media(max-width:600px){
+.contact-pill{display:none}
+.app-nav{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);align-items:stretch;height:66px;padding:6px;border-radius:24px;background:rgba(17,17,17,.88);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .35s ease,opacity .25s ease}
+.app-nav.is-hidden{transform:translateY(140%);opacity:0;pointer-events:none}
+.app-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#b7b7b7;touch-action:manipulation;border-radius:18px;transition:color .2s ease,transform .15s ease}
+.app-nav a:active{transform:scale(.92)}
+.an-ico{display:flex;align-items:center;justify-content:center;width:50px;height:28px;border-radius:14px;transition:background-color .25s ease,color .25s ease}
+.an-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.an-label{font-size:10.5px;line-height:1;letter-spacing:.01em}
+.app-nav a.is-active{color:#fff}
+.app-nav a.is-active .an-ico{background:var(--yellow);color:#111}
+.app-nav :focus-visible{outline:2px solid #fff;outline-offset:-2px}
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.to-top{bottom:calc(98px + env(safe-area-inset-bottom))}
+}
+@media(max-width:600px){.hero{padding-bottom:calc(92px + env(safe-area-inset-bottom))}.app-nav{border:1px solid rgba(255,255,255,.1)}}
