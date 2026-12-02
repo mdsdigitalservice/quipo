@@ -27,3 +27,7 @@ viewport.addEventListener('touchstart',e=>{if(e.touches.length===1)touchOrigin={
 viewport.addEventListener('touchend',e=>{if(!touchOrigin)return;const t=e.changedTouches[0],dx=t.clientX-touchOrigin.x,dy=t.clientY-touchOrigin.y;touchOrigin=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){suppressOpenUntil=Date.now()+450;select(active+(dx<0?1:-1))}},{passive:true});
 root.querySelectorAll('[data-open-project]').forEach(button=>button.addEventListener('click',()=>{if(Date.now()<suppressOpenUntil)return;detail={data,project:Number(button.dataset.openProject),image:0,opener:button};renderDetail();portfolioDialog.showModal();document.body.classList.add('modal-open')}));
 });
+
+// Serviços: ao abrir um item, os outros fecham
+const serviceItems=[...document.querySelectorAll('.services-list details')];
+serviceItems.forEach(item=>item.addEventListener('toggle',()=>{if(item.open)serviceItems.forEach(other=>{if(other!==item)other.open=false})}));

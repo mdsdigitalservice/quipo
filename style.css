@@ -52,3 +52,14 @@
 @media(max-width:600px){.pf-long .pf-title{font-size:10vw}.pf-long .pf-title-top{top:66px}.pf-long .pf-title-bottom{bottom:88px}}
 .brand-intro{border-top:0}
 .pf-yellow{--project-bg:#fff23c;--orb-bg:#fffbc4}
+.services-section{background:var(--yellow);border-top:0;padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(44px,5.5vw,72px);gap:clamp(24px,3vw,40px)}
+.services-heading h2{font-size:clamp(32px,3.4vw,52px);margin-top:20px}
+.services-section .soft{color:rgba(17,17,17,.4)}
+.services-list details{border-top-color:rgba(17,17,17,.22)}
+.services-list details:last-child{border-bottom-color:rgba(17,17,17,.22)}
+.services-list summary{padding:clamp(14px,1.5vw,20px) 0;font-size:clamp(18px,1.7vw,26px);letter-spacing:-.5px}
+.service-content{padding-bottom:20px}
+.service-content p{font-size:16px;line-height:1.55;color:#2b2b2b}
+.tags{margin-top:16px}
+.tags span{font-size:12px;border-color:rgba(17,17,17,.3);background:rgba(255,255,255,.45);padding:6px 11px}
+.shape-composition{width:clamp(110px,10vw,150px);height:auto}
