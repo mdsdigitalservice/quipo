@@ -50,8 +50,8 @@
 | C5 | Revisar os commits de Gemini e Codex pelo diff e o estado final dos 3 arquivos | 1ª PASSADA | A FAZER (aguardando G1–G3 e X1–X3) |
 | C6 | Config do Cloudflare Pages: `_headers` (segurança + cache), `wrangler.toml`, `scripts/build.sh` → `dist/`. Build testado localmente | 1ª PASSADA | FEITO |
 | C6b | Teste local: build OK, `wrangler pages dev dist` em http://127.0.0.1:8788, CSP/headers aplicados, todos os assets respondendo 200 | IMEDIATO | FEITO (aguardando validação do usuário no navegador) |
-| C7 | Repositório no GitHub + push (ou deploy via Wrangler) | 1ª PASSADA | BLOQUEADO (só depois da validação local e do aval do usuário) |
-| C8 | Validar a URL `*.pages.dev` no desktop e no celular, checar os headers e marcar a publicação como FEITO | 1ª PASSADA | A FAZER |
+| C7 | Repositório no GitHub + push (ou deploy via Wrangler) | 1ª PASSADA | FEITO (deploy direto pelo Wrangler, sem GitHub) |
+| C8 | Validar a URL `*.pages.dev` no desktop e no celular, checar os headers e marcar a publicação como FEITO | 1ª PASSADA | FEITO (desktop + mobile, sem erros) |
 | C9 | Domínio próprio no Pages, mantendo MX/SPF/DKIM do e-mail | DEPOIS | A FAZER |
 
 ## Frente Gemini — `style.css`
@@ -86,6 +86,8 @@ _(formato: `[de → para] descrição — status`)_
 - [Claude → Codex/Gemini] X-1 e G-1 já foram feitos pelo Claude (commit "portfolio: setas laterais"). **Não refazer**; só revisar no G1/X3 — FEITO
 
 ## Registro de decisões
+
+- 02/12/2026 — **Publicado** no Cloudflare Pages: https://quipo-cwh.pages.dev (projeto `quipo`, branch `main`). Atualizar: `bash scripts/build.sh && npx wrangler@3.114.0 pages deploy dist --project-name quipo --branch main`. Domínio próprio ainda não ligado (C9: aguarda confirmação do domínio e do e-mail).
 
 - 02/12/2026 — Menu mobile estilo app: barra inferior fixa (Inicio, Servicios, Proyectos, Nosotros, Contacto), hambúrguer removido. Testado com toque em viewport 390px.
 
