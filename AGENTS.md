@@ -8,7 +8,7 @@ Projeto de site institucional de um estúdio de design. Leia `CONTEXTO-PARA-IA.m
 
 Site estático sem framework, build ou dependências npm. `index.html`, `style.css`, `app.js` e imagens locais em `assets/`. Preserve caminhos relativos para funcionar também por abertura direta do HTML.
 
-Há quatro carrosséis com o mesmo componente (`[data-showcase]`): portfólio web (`webProjects`, `assets/work/`), logotipos (`logoProjects`, `assets/brand/`) diseño gráfico (`graphicProjects`, `assets/graphic/`) e diseño textil (`textileProjects`, `assets/textile/`). Os cartões estão no HTML; os arrays em `app.js` contêm os dados da galeria. Ao mudar projetos, mantenha ambos sincronizados, incluindo índices, abas, nomes e imagens.
+Há cinco carrosséis com o mesmo componente (`[data-showcase]`): portfólio web (`webProjects`, `assets/work/`), logotipos (`logoProjects`, `assets/brand/`) diseño gráfico (`graphicProjects`, `assets/graphic/`) redes sociales (`socialProjects`, `assets/social/`) e diseño textil (`textileProjects`, `assets/textile/`). Os cartões estão no HTML; os arrays em `app.js` contêm os dados da galeria. Ao mudar projetos, mantenha ambos sincronizados, incluindo índices, abas, nomes e imagens.
 
 ## Decisões aprovadas
 
