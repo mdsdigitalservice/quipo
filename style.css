@@ -23,7 +23,7 @@
 @media(max-width:600px){.shape-composition{position:static;width:120px;height:105px;margin-top:24px}}
 
 /* Editorial web portfolio: full-width compositions directly after the hero. */
-.portfolio-showcase{--portfolio-frame:12px;background:#111;padding:var(--portfolio-frame);color:#111;scroll-margin-top:0;overflow:hidden}
+.portfolio-showcase{--portfolio-frame:12px;background:#fff;padding:var(--portfolio-frame);color:#111;scroll-margin-top:0;overflow:hidden}
 .pf-viewport{position:relative;outline-offset:4px;border-radius:8px;isolation:isolate;touch-action:pan-y}
 .pf-slide{position:relative;overflow:visible;clip-path:inset(calc(-1 * var(--portfolio-frame)));min-height:540px;height:clamp(540px,44vw,740px);border-radius:8px;background:var(--project-bg);animation:portfolio-appear .35s ease both;isolation:isolate}
 .pf-lime{--project-bg:#dcff36;--orb-bg:#b9c6ca}.pf-pink{--project-bg:#f3aacd;--orb-bg:#fae4ed}.pf-teal{--project-bg:#42d5bd;--orb-bg:#d1eeea}.pf-blue{--project-bg:#7a8ed6;--orb-bg:#d8dded}
